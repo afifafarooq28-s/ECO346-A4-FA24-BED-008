@@ -127,10 +127,24 @@ plt.show()
 
 # ------------------------------------------------------------------ Q3
 say("\n--- Q3 ---")
-prov = pd.DataFrame({"share": ok.groupby("prov_code").w_recv.sum() / ok.groupby("prov_code").hhweight.sum() * 100})
-prov_names = {1: "Khyber Pakhtunkhwa", 2: "Punjab (incl. Islamabad)", 3: "Sindh", 4: "Balochistan"}
+
+prov = pd.DataFrame({
+    "share": (
+        ok.groupby("pslm_prov")["w_recv"].sum()
+        / ok.groupby("pslm_prov")["hhweight"].sum()
+    ) * 100
+})
+
+prov_names = {
+    1: "Khyber Pakhtunkhwa",
+    2: "Punjab (incl. Islamabad)",
+    3: "Sindh",
+    4: "Balochistan"
+}
+
 for pc, r in prov.iterrows():
     say(f"{prov_names[pc]}: {r.share:.1f}%")
+
 
 # province polygons: dissolve the surveyed districts by pslm_prov
 pmap = m.loc[surveyed].dissolve(by="pslm_prov").reset_index()
