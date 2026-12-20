@@ -128,6 +128,13 @@ plt.show()
 # ------------------------------------------------------------------ Q3
 say("\n--- Q3 ---")
 
+province_by_dist = (
+    gdf.drop_duplicates("dist_code")
+    .set_index("dist_code")["pslm_prov"]
+)
+
+ok["pslm_prov"] = ok["dist_code"].map(province_by_dist)
+
 prov = pd.DataFrame({
     "share": (
         ok.groupby("pslm_prov")["w_recv"].sum()
